@@ -80,12 +80,126 @@ x is now: 0
 ```
 
 ## Lists and iterators
+Lists are defined using brackets, and indexed with 0-indexing. We will often operate on the elements of a list (or some other datastructure) using an _iterator_, which is like a function that returns the elements one at a time when called. Iterators can also be defined to return other things one at a time (like the faces which touch a vertex in a mesh).
+```python
+# Define a list
+animals = ["cat","dog","duck"]
 
+# Basic list operations
+print("The first element is " + str(animals[0]))
+print("The last element is " + str(animals[-1]))
+animals.append("bunny") # add a new element to the end
+print("The new last element is " + str(animals[-1]))
+
+# Iterate over the elements in the list
+for critter in animals:
+  print("Processing critter: " + str(critter))
+```
+prints
+```
+The first element is cat
+The last element is duck
+The new last element is bunny
+Processing critter: cat
+Processing critter: dog
+Processing critter: duck
+Processing critter: bunny
+```
 
 ## Sets and dictionaries
+Python code encourages the frequent use of sets and dictionaries, which we like due to their correspondence with mathematical ideas. A _set_ is a collection of unique elements.
+```python
+A = set([2,7,5])    # Create a set
+for x in A:           # Iterate through the set
+  print("x = " + str(x))
+print("6 in A = " + str((6 in A)))  # test if the set contains a value
+print("7 in A = " + str((7 in A)))
+
+B = set([2,4])
+print("A union B is " + str(A.union(B))) # we can even use set arithmetic
+```
+prints
+```
+x = 2
+x = 5
+x = 7
+6 in A = False
+7 in A = True
+A union B is set([2, 4, 5, 7])
+```
+
+
+A dictionary is a mapping from keys to values. Both the keys and values can be anything you want!
+```python
+d = dict() # create a new, empty dictionary
+
+# add some mappings from string --> float
+d["cat"] = 3.0
+d["duck"] = -4.5
+d["bunny"] = 1.61
+
+print(str(d)) # print the entire dictionary
+print("Cat has value " + str(d["cat"])) # look up a value
+```
+prints
+```
+{'duck': -4.5, 'bunny': 1.61, 'cat': 3.0}
+Cat has value 3.0
+```
 
 
 ## Functions
+Functions in Python work pretty much like you would expect
+```python
+#Define a simple function
+#n is an optional argument, it has a default value of 2
+def power(x, n=2):
+  return x**n    # this is the Python syntax for raising x to the n'th power
+
+print("Power(5) = " + str(power(5)))
+print("Power(5,n=4) = " + str(power(5,n=4)))
+```
+prints
+```
+Power(5) = 25
+Power(5,n=4) = 625
+```
+
+## Object-oriented Python
+Here's a simple demonstration of a class in Python
+```python
+# Define our class
+class Person(object):
+
+  # Every class method or variable must be prefixed with self
+  # (this does NOT include temporary variables in functions, only variables
+  # that we want to keep around)
+
+  # This is a special constructor method, which executes when we create a new Person()
+  def __init__(self, newName):
+    self.myName = newName # store the name in the variable myName
+
+  # Define a simple method with no parameters which makes the person say its name
+  def greet(self):
+    print("Hello, my name is " + str(self.myName))
 
 
-## Objects-oriented Python
+# Now, lets create 3 new person objects, put them in a set, and have each say its name
+people = set()
+
+person1 = Person("Larry")
+people.add(person1)
+person2 = Person("Curly")
+people.add(person2)
+person3 = Person("Moe")
+people.add(person3)
+
+for p in people:
+  p.greet()
+```
+this prints
+```
+Hello, my name is Larry
+Hello, my name is Curly
+Hello, my name is Moe
+```
