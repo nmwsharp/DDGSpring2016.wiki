@@ -1,4 +1,4 @@
-The core Python language does not provide support for numerical computing (no matrix/vector objects, no solvers, etc). The package `numpy`, short for NUMerical PYthon, is widely used for this purpose. We will always have `numpy` imported using the command `import numpy as np`, so `numpy` functions will be available with `np.functionName()`.
+The core Python language does not provide support for numerical computing (no matrix/vector objects, no solvers, etc). The package `numpy`, short for NUMerical PYthon, is widely used for this purpose. We will always have `numpy` imported using the command `import numpy as np`, so `numpy` functions will be available with `np.functionName()`. See the numpy/scipy documentation for this purpose.
 
 Our core computational objects will be vectors and matrices, which are both represented as `numpy` arrays. Creating and modifying arrays is straightforward.
 
