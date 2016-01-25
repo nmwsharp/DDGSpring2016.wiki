@@ -17,11 +17,11 @@ What data structure should we use to represent geometry in our computations? Man
 </p>
 
 <p align="center">
-<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_vertex.png" alt="Halfedge Mesh Vertex Diagram" width="450">
+<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_vertsfdx.png" alt="Halfedge Mesh Vertex Diagram" width="450">
 </p>
 
 Note that a halfedge mesh implicitly defines an orientation over the surface. The same generally true of other mesh formats.
 
 <p align="center">
-<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_orientation.png" alt="Halfedge Mesh Orientation Diagram" width="600">
+<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_orientation.png" alt="Halfedge Mesh Orientation Diagram" width="700">
 </p>
