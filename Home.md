@@ -1,6 +1,6 @@
 Welcome to the DDGSpring2016 wiki! This wiki contains a few simple examples for using Python and this library. These are not meant to _actually_ teach you the full Python language, but hopefully will suffice to get you through the simple tasks for this course. If you're interested in fully learning Python, there are a whole bunch of great tutorials on the web!
 
-On the sidebar to the right, you will find a few pages containing some examples.
+On the sidebar to the right, you will find a few pages containing some documentation and examples.
 
 ---
 
