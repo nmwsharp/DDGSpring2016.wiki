@@ -71,7 +71,7 @@ If our mesh is sitting in space (which it usually is when doing practical comput
 
 
 ***
-Note that a halfedge mesh implicitly defines an orientation over the surface. The same generally true of other mesh formats.
+Note that a halfedge mesh implicitly defines an orientation over the surface: we should really say that a halfedge mesh is a data structure for representing *oriented* surfaces (though you could ignore the orientation if you want to). The same generally true of other mesh formats.
 
 <p align="center">
 <img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_orientation.png" alt="Halfedge Mesh Orientation Diagram" width="700">
