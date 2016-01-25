@@ -17,5 +17,8 @@ M[1,0] = -11.1
 
 By default, addition and multiplication are performed _element-wise_ on array objects. If we want to use real matrix operations, we need `np.dot()`. This function is used for matrix-vector multiplications as well as the vector-vector dot products you are used to.
 
-More coming...
+# Solving linear systems
+Coming soon...
 
+# Sparse matrices
+Coming soon...
