@@ -149,7 +149,7 @@ Cat has value 3.0
 
 
 ## Functions
-Functions in Python work pretty much like you would expect
+Functions in Python work pretty much like you would expect. *Optional* arguments include an equals sign in their definition. These arguments do not have to be given when the function is called, and if omitted they take the value on the righthand side of the equals sign.
 ```python
 #Define a simple function
 #n is an optional argument, it has a default value of 2
