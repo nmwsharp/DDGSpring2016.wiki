@@ -32,5 +32,3 @@ Here are a few general notes about Python that I think are most important for a 
   		x = i*i
   print(x) #(valid code)
   ```
-
-  This will irritate C++ programmers immensely.
