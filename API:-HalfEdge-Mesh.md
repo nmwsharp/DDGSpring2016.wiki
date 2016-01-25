@@ -6,10 +6,10 @@
 To construct a HalfEdge mesh, use the `readMesh()` routine from the `InputOutput` class.
 Simply pass in a string which contains a path to a mesh in the `.obj` or `.ply` file format:  `mesh = HalfEdgeMesh(readMesh("path/to/your/mesh.obj"))`.
 
-This constructor has one important flag: `staticGeometry`, which is set to `True` by default. This flag tells the code that the mesh vertex positions and connectivity are constant, and thus many values can be pre-computed and cached for a significant performance speedup. If you need to modify mesh positions or connectivity, construct the mesh with `HalfEdgeMesh(readMesh("path/to/your/mesh.obj"), staticGeometry=False)`. Additionally, you can toggle this flag on and off after the mesh has been created with `mesh.staticGeometry = True` (or `False`).
+This constructor has one important flag: `staticGeometry`, which is set to `True` by default. This flag tells the code that the mesh vertex positions and connectivity are constant, and thus many values can be precomputed and cached for a significant performance speedup. If you need to modify mesh positions or connectivity, construct the mesh with `HalfEdgeMesh(readMesh("path/to/your/mesh.obj"), staticGeometry=False)`. Additionally, you can toggle this flag on and off after the mesh has been created with `mesh.staticGeometry = True` (or `False`).
 
 ### About *Imaginary* Faces/HalfEdges
-One convenient property in a halfedge mesh is that all of the references in all of the structures are always valid. However, this isn't naturally satisfied by meshes with boundary. For instance, the `twin` of a halfedge on the boundary would not be defined. The solution followed by this library is to close any boundaries in the mesh by creating *imaginary* halfedges and faces (it is never necessary to create imaginary vertices or edges). These imaginary objects are skipped by default in most iterators and sets, but are occsionally useful when implementing algorithms.
+One convenient property in a halfedge mesh is that all of the references in all of the structures are always valid. However, this isn't naturally satisfied by meshes with boundary. For instance, the `twin` of a halfedge on the boundary would not be defined. The solution followed by this library is to close any boundaries in the mesh by creating *imaginary* halfedges and faces (it is never necessary to create imaginary vertices or edges). These imaginary objects are skipped by default in most iterators and sets, but are occasionally useful when implementing algorithms.
 
 ### About *Properties*
 Many of the values stored on the mesh below utilize the Python notion of a [*property*](https://docs.python.org/2/library/functions.html#property), which looks like a member but behaves like a method. For instance, to access the center of a face you can use:
@@ -20,7 +20,7 @@ This actually executes a method which computes the center of the face, but it lo
 ```python
 face.center = Vector3D(1.1,2.3,5.8)  # throws an error!
 ```
-If you wish to define your own properties on classes, simply annotate a function with the `@property` [dectorator](http://thecodeship.com/patterns/guide-to-python-function-decorators/). Additionally, the `@staticGeometry` dectorator will cause your new property to be automatically cached, as described above.
+If you wish to define your own properties on classes, simply annotate a function with the `@property` [dectorator](http://thecodeship.com/patterns/guide-to-python-function-decorators/). Additionally, the `@staticGeometry` decorator will cause your new property to be automatically cached, as described above.
 ```python
 @property
 @cacheGeometry
@@ -29,16 +29,16 @@ def length(self):
     return norm(self.vector)
 HalfEdge.length = length  # Add this new method to the existing class
 ```
-Of course, it's not at all necessary to use properties in your own code. It is entirely reasonable to simply compute a value, then store it as a good old-fashioned variable on the object. Defining new properties may be useful when you wish to compute a value on the fly, or when you wish to avoid iterating through the mesh and pre-computing the value of a variable at every vertex/face/edge.
+Of course, it's not at all necessary to use properties in your own code. It is entirely reasonable to simply compute a value, then store it as a good old-fashioned variable on the object. Defining new properties may be useful when you wish to compute a value on the fly, or when you wish to avoid iterating through the mesh and precomputing the value of a variable at every vertex/face/edge.
 
 ***
 ### The HalfEdgeMesh class
 **Members & Properties:**
 - `verts` A set of all vertices in the mesh
 - `edges` A set of all edges in the mesh
-- `halfEdges` A set of all halfEdges in the mesh (excluding *imaginary* halfedges)
+- `halfEdges` A set of all halfedges in the mesh (excluding *imaginary* halfedges)
 - `faces` A set of all faces in the mesh (excluding *imaginary* faces)
-- `halfEdgesFull` A set of all halfEdges in the mesh (including *imaginary* faces)
+- `halfEdgesFull` A set of all halfedges in the mesh (including *imaginary* faces)
 - `facesFull` A set of all faces in the mesh (including *imaginary* faces)
 - `staticGeometry` A flag indicating whether the embedding and connectivity of this mesh are mutable (see above)
 
@@ -71,7 +71,7 @@ Construct a new halfedge using `HalfEdge(isReal=True, staticGeometry=False)`. Ty
 - `face` The face that this halfedge borders
 - `isReal` A boolean indicating whether this halfedge is real or imaginary
 - `id` A unique ID number for this halfedge. This mainly exists for human debugging purposes so you don't have to identify objects by their memory address, it shouldn't be used for program logic.
-- `isBoundary` A boolean indicating whether this halfEdge lies on the boundary of the mesh
+- `isBoundary` A boolean indicating whether this halfedge lies on the boundary of the mesh
 - `vector` The vector (in R^3) represented by this halfedge
 
 ***
