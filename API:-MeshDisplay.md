@@ -1,5 +1,5 @@
 
-# MeshDisplay Viewer
+# MeshDisplay Viewer API
 
 While implementing geometric algorithms, it is fairly reasonable to wish to visualize and interact with your code, but it would be tedious to implement a viewer for each application. To that, this codebase includes a general purpose mesh viewer class, which can be used to visualize a wide range of data and can be customized for different applications.
 
