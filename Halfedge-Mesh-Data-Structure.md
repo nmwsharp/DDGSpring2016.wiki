@@ -4,17 +4,24 @@ What data structure should we use to represent geometry in our computations? Man
 
 # The Halfedge Mesh
 
+<p align="center">
+<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_halfedge.png" alt="Halfedge Mesh Halfedge Diagram" width="450">
+</p>
 
-<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_halfedge.png" alt="Halfedge Mesh Halfedge Diagram" width="300">
+<p align="center">
+<img align="middle" src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_face.png" alt="Halfedge Mesh Face Diagram" width="450">
+</p>
 
+<p align="center">
+<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_edge.png" alt="Halfedge Mesh Edge Diagram" width="450">
+</p>
 
-<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_face.png" alt="Halfedge Mesh Face Diagram" width="300">
-
-
-<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_edge.png" alt="Halfedge Mesh Edge Diagram" width="300">
-
-
-<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_vertex.png" alt="Halfedge Mesh Vertex Diagram" width="300">
+<p align="center">
+<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_vertex.png" alt="Halfedge Mesh Vertex Diagram" width="450">
+</p>
 
 Note that a halfedge mesh implicitly defines an orientation over the surface. The same generally true of other mesh formats.
-<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_orientation.png" alt="Halfedge Mesh Orientation Diagram" width="300">
+
+<p align="center">
+<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_orientation.png" alt="Halfedge Mesh Orientation Diagram" width="600">
+</p>
