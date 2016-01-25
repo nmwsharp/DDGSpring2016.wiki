@@ -20,7 +20,7 @@ There are many ways to interact with this viewer using the mouse and keyboard. C
 
 **Basic Methods:**
  - `MeshDisplay(windowTitle='MeshDisplay', width=1200, height=800)` Constructs a new viewer object. The window opened by the viewer will have the specified title, width, and height
- - `setMesh(mesh)` Sets a mesh object for this viewer to display. Must be a HalfEdge mesh.
+ - `setMesh(mesh)` Sets a mesh object for this viewer to display. Must be a HalfEdgeMesh object.
  - `startMainLoop()` Causes the viewer to being executing and actually appear onscreen. This method does not return until the viewer is closed.
 
 ***
@@ -51,7 +51,7 @@ The viewer can visualize data as scalars defined on vertices and faces, or as ve
 
 ### Callbacks
 
-To customize the viewer for different applications, you can defined *callback* functions, which are exectued whenever a particular key is pressed, or when a face/edge/vertex is clicked.
+To customize the viewer for different applications, you can defined *callback* functions, which are executed whenever a particular key is pressed, or when a face/edge/vertex is clicked.
 
 The following example demonstrates the uses of both types of callbacks:
 ```python
