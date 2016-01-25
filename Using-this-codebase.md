@@ -37,13 +37,14 @@ Of course, it's not at all necessary to use properties in your own code. It is e
 
 ***
 ### The HalfEdgeMesh class
-**Members:**
+**Members & Properties:**
 - `verts` A set of all vertices in the mesh
 - `edges` A set of all edges in the mesh
 - `halfEdges` A set of all halfEdges in the mesh (excluding *imaginary* halfedges)
 - `faces` A set of all faces in the mesh (excluding *imaginary* faces)
 - `halfEdgesFull` A set of all halfEdges in the mesh (including *imaginary* faces)
 - `facesFull` A set of all faces in the mesh (including *imaginary* faces)
+- `staticGeometry` A flag indicating whether the embedding and connectivity of this mesh are mutable (see above)
 
 **Methods:**
 - `checkMeshReferences()` Performs a set of sanity checks on the connectivity of a mesh, such as that `twin` references are always reflexive, every halfedge is the `next` of some other halfedge, and no references are `None` (= null in other languages). Useful for detecting errors if your methods are modifying mesh connectivity. Raises an error if any problems are found.
@@ -66,7 +67,7 @@ Of course, it's not at all necessary to use properties in your own code. It is e
 
 Construct a new halfedge using `HalfEdge(isReal=True, staticGeometry=False)`. Typically all halfedges are constructed when the containing mesh is created, and this is not necessary.
 
-**Members:**
+**Members & Properties:**
 - `twin` The twin halfedge of this halfedge
 - `next` The next halfedge of this halfedge
 - `vertex` The vertex that this halfedge points to
@@ -74,29 +75,49 @@ Construct a new halfedge using `HalfEdge(isReal=True, staticGeometry=False)`. Ty
 - `face` The face that this halfedge borders
 - `isReal` A boolean indicating whether this halfedge is real or imaginary
 - `id` A unique ID number for this halfedge. This mainly exists for human debugging purposes so you don't have to identify objects by their memory address, it shouldn't be used for program logic.
-
-**Methods:**
+- `isBoundary` A boolean indicating whether this halfEdge lies on the boundary of the mesh
+- `vector` The vector (in R^3) represented by this halfedge
 
 ***
 ### The Vertex class
-**Members:**
+**Members & Properties:**
 - `id` A unique ID number for this vertex. This mainly exists for human debugging purposes so you don't have to identify objects by their memory address, it shouldn't be used for program logic.
+- `anyHalfEdge` Any one of the halfedges which exits this vertex
+- `position` The location (in R^3) represented by this vertex
+- `degree` The degree of this vertex, as an integer
+- `isBoundary` A boolean indicating whether this vertex lies on the boundary of the mesh
 
 **Methods:**
+- `adjacentFaces(skipImaginary=True)` An iterator which returns the faces adjacent to this vertex (by default skipping any imaginary faces)
+- `adjacentEdges()` An iterator which returns the edges adjacent to this vertex
+- `adjacentHalfEdges()` An iterator which returns the halfedges adjacent to this vertex
+- `adjacentVerts()` An iterator which returns the vertices adjacent to this vertex
+- `adjacentEdgeVertexPairs()` An iterator which returns tuples of (edge, vertex) for the edges adjacent to this vertex and the vertices they lead to
+
+
 
 ***
 ### The Face class
-**Members:**
+**Members & Properties:**
 - `id` A unique ID number for this face. This mainly exists for human debugging purposes so you don't have to identify objects by their memory address, it shouldn't be used for program logic.
+- `anyHalfEdge` Any one of the halfedges which borders this face
+- `isReal` A boolean indicating whether this face is real or imaginary
+- `isBoundary` A boolean indicating whether this face touches the boundary of the mesh
+- `center` The center (centroid) of a triangular face, as a point in R^3
 
 **Methods:**
+- `adjacentEdges()` An iterator which returns the edges that border this face
+- `adjacentHalfEdges()` An iterator which returns the halfedges that border this face
+- `adjacentVerts()` An iterator which returns the vertices that border this face
+
 
 ***
 ### The Edge class
-**Members:**
+**Members & Properties:**
 - `id` A unique ID number for this edge. This mainly exists for human debugging purposes so you don't have to identify objects by their memory address, it shouldn't be used for program logic.
+- `anyHalfEdge` Either of the two halfedges that compose this edge (unless this is a boundary edge, in which case it is guaranteed to be the real halfedge)
+- `isBoundary` A boolean indicating whether this edge lies on the boundary of the mesh
 
-**Methods:**
 
 # MeshDisplay Viewer
 
