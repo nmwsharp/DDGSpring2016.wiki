@@ -1,4 +1,4 @@
-# Utilities
+# Utilities API
 Several utility functions are defined for your convenience
 
 - `normalize(vec)` Normalize a 3D vector, or Nx3 array of vectors, in-place. Returns a reference to the input to support chaining.
