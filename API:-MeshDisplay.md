@@ -3,6 +3,8 @@
 
 While implementing geometric algorithms, it is fairly reasonable to wish to visualize and interact with your code, but it would be tedious to implement a viewer for each application. To that, this codebase includes a general purpose mesh viewer class, which can be used to visualize a wide range of data and can be customized for different applications.
 
+***
+
 ### Basic Use
 
 Visualizing a mesh onscreen requires at least three steps: creating a viewer object, setting the mesh and other data, and beginning the view loop. Note that once `startMainLoop()` is called, control of the program is passed to the viewer, and your code will not progress past that line until the viewer window is closed.
@@ -20,6 +22,8 @@ There are many ways to interact with this viewer using the mouse and keyboard. C
  - `MeshDisplay(windowTitle='MeshDisplay', width=1200, height=800)` Constructs a new viewer object. The window opened by the viewer will have the specified title, width, and height
  - `setMesh(mesh)` Sets a mesh object for this viewer to display. Must be a HalfEdge mesh.
  - `startMainLoop()` Causes the viewer to being executing and actually appear onscreen. This method does not return until the viewer is closed.
+
+***
 
 ### Visualizing Data
 
@@ -43,6 +47,7 @@ The viewer can visualize data as scalars defined on vertices and faces, or as ve
     - `vectorAttrName` is a string which gives the name of the vector attribute to draw
     - `definedOn` indicates where the values are defined, should be either `vertex` or `face`
 
+***
 
 ### Callbacks
 
