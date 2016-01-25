@@ -51,7 +51,7 @@ The viewer can visualize data as scalars defined on vertices and faces, or as ve
 
 ### Callbacks
 
-To customize the viewer for different applications, you can defined *callback* functions, which are executed whenever a particular key is pressed, or when a face/edge/vertex is clicked.
+To customize the viewer for different applications, you can define *callback* functions, which are executed whenever a particular key is pressed, or when a face/edge/vertex is clicked.
 
 The following example demonstrates the uses of both types of callbacks:
 ```python
