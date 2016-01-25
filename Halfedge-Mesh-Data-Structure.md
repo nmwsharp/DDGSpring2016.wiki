@@ -1,0 +1,20 @@
+### Representations of geometry
+
+What data structure should we use to represent geometry in our computations? Many programmers simply use a long list of vertices coupled with a long list of faces (each defined by vertex indices). Though this representation is sufficient, we will use a less common but much more versatile representation: the Halfedge mesh. This data structure is extremely simple, yet allows efficient traversal and modification of our geometry.
+
+# The Halfedge Mesh
+
+
+<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_halfedge.png" alt="Halfedge Mesh Halfedge Diagram" width="300">
+
+
+<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_face.png" alt="Halfedge Mesh Face Diagram" width="300">
+
+
+<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_edge.png" alt="Halfedge Mesh Edge Diagram" width="300">
+
+
+<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_vertex.png" alt="Halfedge Mesh Vertex Diagram" width="300">
+
+Note that a halfedge mesh implicitly defines an orientation over the surface. The same generally true of other mesh formats.
+<img src="http://www.cs.cmu.edu/afs/cs/user/nsharp/www/media/HalfedgeMesh_orientation.png" alt="Halfedge Mesh Orientation Diagram" width="300">
