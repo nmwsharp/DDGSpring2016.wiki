@@ -86,7 +86,7 @@ Construct a new halfedge using `HalfEdge(isReal=True, staticGeometry=False)`. Ty
 **Methods:**
 - `adjacentFaces(skipImaginary=True)` An iterator which returns the faces adjacent to this vertex (by default skipping any imaginary faces)
 - `adjacentEdges()` An iterator which returns the edges adjacent to this vertex
-- `adjacentHalfEdges()` An iterator which returns the halfedges adjacent to this vertex
+- `adjacentHalfEdges()` An iterator which returns the halfedges sticking out of this vertex
 - `adjacentVerts()` An iterator which returns the vertices adjacent to this vertex
 - `adjacentEdgeVertexPairs()` An iterator which returns tuples of (edge, vertex) for the edges adjacent to this vertex and the vertices they lead to
 
