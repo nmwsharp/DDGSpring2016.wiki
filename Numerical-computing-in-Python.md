@@ -1,4 +1,4 @@
-The core Python language does not provide support for numerical computing (no matrix/vector objects, no solvers, etc). The package `numpy`, short for NUMerical PYthon, is widely used for this purpose. We will always have `numpy` imported using the command `import numpy as np`, so `numpy` functions will be available with `np.functionName()`. See the numpy/scipy documentation for this purpose.
+The core Python language does not provide support for numerical computing (no matrix/vector objects, no solvers, etc). The packages `numpy` and `scipy`, short for NUMerical PYthon and SCIentific PYthon, are widely used for this purpose. We will always have `numpy` imported using the command `import numpy as np`, so `numpy` functions will be available with `np.functionName()`. See the numpy/scipy documentation for more information.
 
 # Matrices and Vectors
 
@@ -48,8 +48,11 @@ For other operations like factorizations and eigenvalue problems, see the [`nump
 # Sparse matrices
 Many matrices that will arise in our computations will have zeros in almost every entry. These matrices should be represented as _sparse_ matrices, for dramatic computational benefits. The [`scipy.sparse`](http://docs.scipy.org/doc/scipy/reference/sparse.html) package provides sparse matrix computations in Python.
 
-Two notes about working with sparse matrices:
+Three notes about working with sparse matrices:
+- Unlike `numpy ==> np`, we will not use shortened import names for `scipy.sparse`. You can access the relevant routines as `scipy.sparse.method_name()` or `scipy.sparse.linalg.method_name()`.
+
 - There are many different sparse matrix formats, each of which with varying strengths and weaknesses. As a simple policy when working with `scipy.sparse`, use the `lil_matrix` format while constructing your matrix, then convert to the `csr_matrix` format to perform computations. The example below demonstrates this pattern.
+
 - Many of the linear algebra routines defined in `numpy.linalg` do not play nicely with sparse matrices (and in fact, some fail without errors). Instead, use the routines defined in [`scipy.sparse.linalg`](http://docs.scipy.org/doc/scipy/reference/sparse.linalg.html).
 
 
@@ -68,7 +71,7 @@ b = np.zeros((N,1)) # b might as well be dense
 # (some care is required to generate a well-posed random problem)
 for i in range(N):
 
-    # Put ensure the diagonal is nonzero
+    # Ensure the diagonal is nonzero
     A[i,i] = random.random()
 
     # Random data for the row
