@@ -46,15 +46,6 @@ Of course, it's not at all necessary to use properties in your own code. It is e
 - `checkMeshReferences()` Performs a set of sanity checks on the connectivity of a mesh, such as that `twin` references are always reflexive, every halfedge is the `next` of some other halfedge, and no references are `None` (= null in other languages). Useful for detecting errors if your methods are modifying mesh connectivity. Raises an error if any problems are found.
 - `checkDegenerateFaces()` Checks that all faces of the mesh have positive area. Raises and error if any problems are found.
 - `printMeshStats()` Prints several statistics about the mesh, such as number of edges/faces/vertices.
-- `enumerateVertices(subset=None)` Returns a dictionary which assigns an integer from [0,N) to each vertex in the mesh. The optional argument `subset` is a set of vertices, if this argument is given only the vertices in that subset are indexed.
-
-    ```python
-    enumeration = mesh.enumerateVertices()
-  for vertex in mesh.verts:
-      ind = enumeration[vertex]
-      print("Vertex has index: " + str(ind))
-    ```
-
 - `assignReferenceDirections()` Specifies a reference direction in the tangent space of each vertex in the mesh, often necessary for performing computations on the surface. After calling this method, a `vertex.referenceEdge` member will be set on each vertex.
 - `applyVertexValue(value, attributeName)` Given a dictionary mapping `{vertex => value}`, stores the value on each vertex at the variable `attributeName`.
 
